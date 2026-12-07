@@ -83,6 +83,8 @@ async def create_restaurant(
     opening_time: Optional[str] = Form("11:00"),
     closing_time: Optional[str] = Form("23:00"),
     status_override: Optional[str] = Form("auto"),
+    phone: Optional[str] = Form(None),
+    whatsapp: Optional[str] = Form(None),
     logo: Optional[UploadFile] = File(None),
     images: List[UploadFile] = File([]),
     current_user: models.User = Depends(auth.get_current_user),
@@ -118,6 +120,8 @@ async def create_restaurant(
         opening_time=opening_time or "11:00",
         closing_time=closing_time or "23:00",
         status_override=status_override or "auto",
+        phone=phone,
+        whatsapp=whatsapp,
         logo_url=saved_logo_url,
         menu_images=json.dumps(saved_image_urls),
         admin_id=current_user.id
@@ -156,6 +160,8 @@ async def update_restaurant(
     opening_time: Optional[str] = Form(None),
     closing_time: Optional[str] = Form(None),
     status_override: Optional[str] = Form(None),
+    phone: Optional[str] = Form(None),
+    whatsapp: Optional[str] = Form(None),
     logo: Optional[UploadFile] = File(None),
     current_user: models.User = Depends(auth.get_current_user),
     db: Session = Depends(get_db)
@@ -186,6 +192,10 @@ async def update_restaurant(
         db_restaurant.closing_time = closing_time
     if status_override is not None:
         db_restaurant.status_override = status_override
+    if phone is not None:
+        db_restaurant.phone = phone
+    if whatsapp is not None:
+        db_restaurant.whatsapp = whatsapp
 
     if logo:
         logo_extension = os.path.splitext(logo.filename)[1]

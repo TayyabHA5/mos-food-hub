@@ -19,6 +19,14 @@ export default function RestaurantCard({ restaurant, backendUrl }) {
     }
   }
 
+  // Helper for WhatsApp link
+  const getWhatsAppUrl = (num = '') => {
+    const cleaned = num.replace(/[^0-9]/g, '')
+    if (!cleaned) return ''
+    const formatted = cleaned.startsWith('0') ? `92${cleaned.slice(1)}` : cleaned
+    return `https://wa.me/${formatted}`
+  }
+
   // Determine cover image URL
   const getCoverImage = () => {
     if (imgError) return null
@@ -79,6 +87,11 @@ export default function RestaurantCard({ restaurant, backendUrl }) {
   const ratingsCount = restaurant.ratings_count || 0
   const avgRating = restaurant.average_rating ? Number(restaurant.average_rating).toFixed(1) : null
 
+  const phoneNum = restaurant.phone?.trim() ? restaurant.phone.trim() : null
+  const waNum = restaurant.whatsapp?.trim()
+    ? restaurant.whatsapp.trim()
+    : (restaurant.phone?.trim() ? restaurant.phone.trim() : null)
+
   return (
     <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 dark:hover:border-zinc-700 hover:shadow-card-hover">
       <div>
@@ -127,7 +140,7 @@ export default function RestaurantCard({ restaurant, backendUrl }) {
             </div>
           </div>
 
-          {/* Redesigned Outlet Logo Avatar (100% Full Logo Visibility with object-contain & p-1.5) */}
+          {/* Redesigned Outlet Logo Avatar */}
           <div className="absolute -bottom-5 left-4 flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl border-2 border-white dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-md group-hover:border-slate-300 dark:group-hover:border-zinc-700 transition-colors z-20 p-1.5">
             {logoUrl ? (
               <img
@@ -180,7 +193,7 @@ export default function RestaurantCard({ restaurant, backendUrl }) {
 
       {/* Card Footer Bar */}
       <div className="border-t border-slate-100 dark:border-zinc-800/80 bg-slate-50/70 dark:bg-zinc-900/50 px-4 py-3">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
               {restaurant.is_open ? (
@@ -191,21 +204,49 @@ export default function RestaurantCard({ restaurant, backendUrl }) {
             </p>
           </div>
 
-          <Link
-            href={`/restaurant/${restaurant.slug}`}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-white dark:text-black hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors shadow-sm"
-          >
-            <span>View Menu</span>
-            <svg
-              className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
+          <div className="flex items-center gap-1.5 shrink-0">
+            {phoneNum && (
+              <a
+                href={`tel:${phoneNum}`}
+                title={`Call ${restaurant.name}`}
+                className="inline-flex items-center justify-center p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-800 dark:text-white transition-colors border border-slate-200 dark:border-zinc-700/60 shadow-sm active:scale-95"
+              >
+                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </a>
+            )}
+
+            {waNum && (
+              <a
+                href={getWhatsAppUrl(waNum)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`Chat with ${restaurant.name} on WhatsApp`}
+                className="inline-flex items-center justify-center p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm active:scale-95"
+              >
+                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.762.459 3.48 1.333 5.001L2 22l5.122-1.341a9.946 9.946 0 0 0 4.887 1.28h.004c5.507 0 9.99-4.479 9.99-9.985 0-2.667-1.037-5.175-2.923-7.062A9.92 9.92 0 0 0 12.012 2z" />
+                </svg>
+              </a>
+            )}
+
+            <Link
+              href={`/restaurant/${restaurant.slug}`}
+              className="inline-flex items-center gap-1 rounded-lg bg-slate-900 dark:bg-zinc-100 px-2.5 py-1.5 text-xs font-semibold text-white dark:text-black hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors shadow-sm"
             >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </Link>
+              <span>View Menu</span>
+              <svg
+                className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </article>

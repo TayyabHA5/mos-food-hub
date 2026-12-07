@@ -12,6 +12,8 @@ export const restaurants = [
     cuisine: 'Fast Food',
     floor: 'Ground Floor',
     tagline: 'Crispy broast, since forever.',
+    phone: '03001234567',
+    whatsapp: '03001234567',
     tags: ['broast', 'fries', 'fast food', 'family', 'ground floor'],
     logo: '',
     menu: [

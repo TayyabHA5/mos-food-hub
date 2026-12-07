@@ -34,6 +34,8 @@ class Restaurant(Base):
     opening_time = Column(String, default="11:00")
     closing_time = Column(String, default="23:00")
     status_override = Column(String, default="auto") # "auto", "force_open", "force_closed"
+    phone = Column(String, nullable=True)
+    whatsapp = Column(String, nullable=True)
 
     admin_id = Column(Integer, ForeignKey("users.id"))
 

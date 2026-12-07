@@ -48,6 +48,8 @@ class RestaurantBase(BaseModel):
     opening_time: Optional[str] = "11:00"
     closing_time: Optional[str] = "23:00"
     status_override: Optional[str] = "auto"
+    phone: Optional[str] = None
+    whatsapp: Optional[str] = None
 
 class RestaurantCreate(RestaurantBase):
     admin_id: Optional[int] = None
@@ -61,6 +63,8 @@ class RestaurantUpdate(BaseModel):
     opening_time: Optional[str] = None
     closing_time: Optional[str] = None
     status_override: Optional[str] = None
+    phone: Optional[str] = None
+    whatsapp: Optional[str] = None
 
 class MenuImageDelete(BaseModel):
     image_url: str

@@ -7,6 +7,10 @@ import bcrypt
 from .database import Base, engine, SessionLocal
 from . import models
 from .routers import restaurants, notifications, auth_router, ratings
+
+# Ensure tables are created
+models.Base.metadata.create_all(bind=engine)
+
 # Ensure default admin user exists
 def init_admin():
     db = SessionLocal()

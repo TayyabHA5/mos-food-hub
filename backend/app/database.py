@@ -6,14 +6,15 @@ from dotenv import load_dotenv
 # Load .env file from the root directory
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), '.env'))
 
-# PostgreSQL database URL from environment or default
+# Database URL from environment or default SQLite
 SQLALCHEMY_DATABASE_URL = os.getenv("SQLALCHEMY_DATABASE_URL") or os.getenv(
-    "DATABASE_URL", 
-    "postgresql://postgres:postgres@localhost:5432/mos_food_hub"
+    "DATABASE_URL", "sqlite:///./mos_food_hub.db"
 )
 
-# Engine configuration for PostgreSQL
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+connect_args = {"check_same_thread": False} if "sqlite" in SQLALCHEMY_DATABASE_URL else {}
+
+# Engine configuration
+engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=connect_args)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
